@@ -81,7 +81,12 @@ return {
 
       local servers = {
         ["bashls"] = {},
-        ["clangd"] = {},
+        ["clangd"] = {
+          cmd = { "clangd", "--log=error" },
+          before_init = function(params)
+            params.capabilities.offsetEncoding = nil
+          end,
+        },
         ["jsonls"] = {
           cmd = {
             "vscode-json-languageserver",
@@ -89,8 +94,7 @@ return {
           },
           capabilities = jsonls_capabilities,
         },
-        ["ltex"] = {
-          cmd = { "ltex-ls" },
+        ["ltex_plus"] = {
           filetypes = { "markdown", "text", "mail" },
         },
         ["lua_ls"] = {
@@ -104,7 +108,12 @@ return {
             },
           },
         },
-        ["nixd"] = {},
+        ["nixd"] = {
+          cmd = { "nixd", "--log=error" },
+          settings = {
+            nixd = vim.empty_dict(),
+          },
+        },
         ["perlnavigator"] = {
           cmd = {
             "perlnavigator",
@@ -118,7 +127,7 @@ return {
             "lspmux",
             "client",
             "--server-path",
-            vim.fn.exepath("rust-analyzer")
+            vim.fn.exepath("rust-analyzer"),
           },
           settings = {
             ["rust-analyzer"] = {
