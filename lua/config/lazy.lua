@@ -31,6 +31,7 @@ vim.g.maplocalleader = " "
 -- Setup lazy.nvim
 require("lazy").setup({
   checker = { enabled = false },
+  lockfile = vim.fn.expand("~/.vim/lazy-lock.json"),
   performance = {
     rtp = {
       reset = false,
